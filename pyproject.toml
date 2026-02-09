@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "neuroreplicatorx"
+version = "0.1.0"
+description = "Replication and discovery of neuro-transcriptomic patterns across species"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    {name = "NeuroReplicatorX Team"}
+]
+dependencies = [
+    "PyYAML>=6.0",
+    "typer>=0.9",
+    "rich>=13.0",
+    "requests>=2.32"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+nrpx = "neuroreplicatorx.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["neuroreplicatorx"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+pythonpath = ["."]

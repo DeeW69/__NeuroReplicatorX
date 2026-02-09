@@ -1,0 +1,80 @@
+id: mouse_mea_pallial_subpallial
+
+title: >
+  Transcriptomic subdivisions of pallial and subpallial domains
+  in the mouse medial amygdala
+
+study_type: replication_reference
+
+species_source: mouse
+
+brain_system: amygdala
+
+regions:
+  - Medial amygdala (MeA)
+  - Medial amygdala ventral (MeV)
+  - Medial amygdala posterodorsal (MePD)
+
+datasets:
+  - GSE296856   # Transcriptomic analysis of the mouse medial amygdala (snRNA-seq)
+
+technology:
+  assay: snRNA-seq
+  platform: 10x Genomics
+  molecule: RNA
+  nuclei: true
+
+biological_context:
+  developmental_stage: adult
+  sex:
+    - male
+    - female
+  species_strain: mouse (Mus musculus)
+
+cell_types_of_interest:
+  - glutamatergic neurons
+  - GABAergic neurons
+
+core_hypothesis: >
+  The medial amygdala of the mouse contains transcriptomically
+  distinct neuronal populations corresponding to pallial-like
+  (glutamatergic) and subpallial-like (GABAergic) developmental origins.
+
+expected_signatures:
+  pallial_like:
+    - enrichment_in: glutamatergic_neurons
+    - regions: [MeV]
+  subpallial_like:
+    - enrichment_in: GABAergic_neurons
+    - regions: [MePD]
+
+analysis_recipe:
+  steps:
+    - quality_control
+    - normalization
+    - clustering
+    - neuronal_subtype_annotation
+    - glutamatergic_vs_GABAergic_scoring
+    - pallial_vs_subpallial_signature_scoring
+  notes: >
+    Replication should recover a strong separation between
+    glutamatergic/pallial-like and GABAergic/subpallial-like populations
+    consistent with the published study.
+
+replication_criteria:
+  minimal_requirements:
+    - clear separation of glutamatergic and GABAergic neuron clusters
+    - concordance between molecular signatures and anatomical subregions
+  success_thresholds:
+    signature_separation_score: 0.7
+    cluster_stability: high
+
+limitations:
+  - Transcriptomic signatures do not directly prove developmental lineage
+  - Anatomical boundaries may vary across datasets
+
+references:
+  primary_publication:
+    description: Transcriptomic study of medial amygdala subdivisions
+    species: mouse
+    focus: pallial vs subpallial organization

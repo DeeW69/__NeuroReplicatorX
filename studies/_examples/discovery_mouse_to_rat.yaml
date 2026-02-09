@@ -1,0 +1,68 @@
+id: discovery_mouse_to_rat_pallial_subpallial
+title: >
+  Cross-species discovery of pallial vs subpallial-like transcriptomic
+  signatures from mouse to rat
+
+description: >
+  This discovery profile explores whether transcriptomic signatures
+  distinguishing pallial-like and subpallial-like neuronal populations
+  identified in the mouse medial amygdala can be detected in rat brain
+  regions, with a primary focus on the hippocampus.
+
+seed_species: mouse
+
+seed_signatures:
+  Glutamatergic:
+    - Slc17a6
+    - Slc17a7
+  GABAergic:
+    - Gad1
+    - Gad2
+  PallialLike:
+    - Tbr1
+    - Emx1
+  SubpallialLike:
+    - Dlx1
+    - Dlx2
+
+target_species:
+  - rat
+  - primate
+
+target_regions:
+  - Amygdala
+  - BNST
+  - Hypothalamus
+  - Hippocampus
+  - Amygdala_Primate
+
+search_constraints:
+  data_type: snRNA-seq
+  developmental_stage: adult
+  minimum_cells: 500
+  preferred_technology:
+    - "10x Genomics"
+  notes: >
+    Focus on datasets with well-annotated hippocampal subregions.
+    Partial regional annotations are acceptable for exploratory discovery.
+
+expected_outcomes:
+  - Detection of Glutamatergic vs GABAergic separation in rat hippocampus
+  - Enrichment of PallialLike signatures in excitatory neuron clusters
+  - Identification of candidate subregions or clusters analogous to
+    pallial/subpallial-like organization
+
+replication_thresholds:
+  signature_separation_score: 0.6
+  minimum_signature_overlap: 0.5
+
+output_preferences:
+  shortlist_limit: 5
+  rank_by:
+    - signature_separation_score
+    - dataset_quality
+
+notes:
+  - This profile is intended for hypothesis generation, not strict replication.
+  - Results should be interpreted as candidate evidence for cross-species
+    conservation of developmental transcriptomic programs.

@@ -1,0 +1,48 @@
+# NeuroReplicatorX - Reference marker sets
+# Study: mouse medial amygdala (MeA) pallial vs subpallial subdivisions
+# Notes:
+# - Keep marker sets concise in V1. Expand later with study-specific markers if needed.
+# - These are signature anchors used for scoring; they do not prove lineage by themselves.
+
+Glu:
+  - Slc17a6
+  - Slc17a7
+
+GABA:
+  - Gad1
+  - Gad2
+  - Slc6a1
+
+PallialLike:
+  - Tbr1
+  - Emx1
+  - Neurod2
+
+SubpallialLike:
+  - Dlx1
+  - Dlx2
+  - Foxg1
+
+# Optional: interneuron-related anchors (useful when datasets are heterogeneous)
+InterneuronLike:
+  - Pvalb
+  - Sst
+  - Vip
+
+# Optional: broad neuronal identity sanity checks
+Neuron:
+  - Rbfox3
+  - Snap25
+
+# Optional: glial sanity checks (helps detect contamination or region mismatch)
+Astrocyte:
+  - Aqp4
+  - Aldh1l1
+
+Oligodendrocyte:
+  - Mbp
+  - Plp1
+
+Microglia:
+  - Cx3cr1
+  - P2ry12
